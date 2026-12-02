@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Wrangler generated files
+.wrangler/
+
+# Environment secrets
+.env
+.env.*
+.dev.vars
