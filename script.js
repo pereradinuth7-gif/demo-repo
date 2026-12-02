@@ -173,3 +173,63 @@ serviceGrid.addEventListener("click", (event) => {
     openBooking(button.dataset.service);
   }
 });
+
+serviceSelect.addEventListener("change", updateSummary);
+
+dateInput.addEventListener("change", () => {
+  selectedTime = "";
+  timeSlots.querySelectorAll(".time-slot").forEach((slot) => {
+    slot.setAttribute("aria-pressed", "false");
+  });
+  formMessage.textContent = "";
+  formMessage.classList.remove("is-error");
+  updateSummary();
+});
+bookingForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  formMessage.textContent = "";
+  formMessage.classList.remove("is-error");
+
+  if (!bookingForm.reportValidity()) {
+    return;
+  }
+
+  if (!selectedTime) {
+    formMessage.textContent =
+      "Please choose one of the sample time slots above.";
+    formMessage.classList.add("is-error");
+    timeSlots.querySelector("button").focus();
+    return;
+  }
+
+  const service = getSelectedService();
+
+  const customerName = document
+    .querySelector("#customer-name")
+    .value.trim();
+
+  const customerPhone = document
+    .querySelector("#customer-phone")
+    .value.trim();
+
+  const bookingDate = formatSelectedDate();
+
+  const message =
+    `Hello! I'd like to request a booking.\n\n` +
+    `Name: ${customerName}\n` +
+    `Phone: ${customerPhone}\n` +
+    `Service: ${service.name}\n` +
+    `Date: ${bookingDate}\n` +
+    `Time: ${selectedTime}`;
+
+  const whatsappNumber = "REPLACE_WITH_SALON_NUMBER";
+
+  const whatsappURL =
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappURL, "_blank");
+
+  formMessage.textContent =
+    "Your booking request is ready to send through WhatsApp.";
+});
+
